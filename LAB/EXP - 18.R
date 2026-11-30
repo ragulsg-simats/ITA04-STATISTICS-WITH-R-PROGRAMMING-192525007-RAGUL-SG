@@ -1,0 +1,7 @@
+data(mtcars)
+par(mfrow = c(2, 3))
+boxplot(mpg ~ cyl, data = mtcars, main = "Mileage by Cylinders", xlab = "Cylinders", ylab = "MPG")
+hist(mtcars$mpg, col = "grey80", main = "Mileage Distribution", xlab = "MPG")
+barplot(table(mtcars$cyl), col = "steelblue", main = "Cars by Cylinder Count", xlab = "Cylinders", ylab = "Count")
+plot(sort(mtcars$mpg), type = "l", lwd = 2, main = "Sorted Mileage", xlab = "Car", ylab = "MPG")
+plot(mtcars$wt, mtcars$mpg, pch = 19, col = "darkgreen", main = "Mileage vs Weight", xlab = "Weight", ylab = "MPG")

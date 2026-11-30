@@ -1,0 +1,6 @@
+arguments <- commandArgs(trailingOnly = TRUE)
+csv_path <- if (length(arguments) > 0) arguments[1] else file.choose()
+csv_data <- read.csv(csv_path, stringsAsFactors = FALSE)
+print(csv_data)
+str(csv_data)
+cat("Rows:", nrow(csv_data), "Columns:", ncol(csv_data), "\n")

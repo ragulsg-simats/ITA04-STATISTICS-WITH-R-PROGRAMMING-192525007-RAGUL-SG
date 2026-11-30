@@ -1,0 +1,7 @@
+data(ChickWeight)
+chick_model <- lm(weight ~ Time + Diet, data = ChickWeight)
+chick_predictions <- predict(chick_model, newdata = ChickWeight)
+chick_rmse <- sqrt(mean((ChickWeight$weight - chick_predictions)^2))
+cat("Model RMSE:", chick_rmse, "\n")
+print(summary(chick_model))
+print(head(data.frame(actual = ChickWeight$weight, predicted = chick_predictions, error = ChickWeight$weight - chick_predictions)))

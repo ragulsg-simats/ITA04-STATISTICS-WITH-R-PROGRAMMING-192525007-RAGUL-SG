@@ -1,0 +1,8 @@
+first_array <- array(1:12, dim = c(3, 4))
+second_array <- array(13:24, dim = c(3, 4))
+third_array <- array(25:36, dim = c(3, 4))
+combined_array <- rbind(first_array, second_array, third_array)
+print(first_array)
+print(second_array)
+print(third_array)
+print(combined_array)

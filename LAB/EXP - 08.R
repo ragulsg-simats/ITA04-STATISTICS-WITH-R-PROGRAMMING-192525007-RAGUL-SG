@@ -1,0 +1,8 @@
+set.seed(2026)
+random_values <- rnorm(1000, mean = 50, sd = 10)
+print(head(random_values, 20))
+print(summary(random_values))
+value_counts <- table(round(random_values))
+print(value_counts)
+interval_counts <- cut(random_values, breaks = seq(floor(min(random_values) / 10) * 10, ceiling(max(random_values) / 10) * 10, by = 10), right = FALSE, include.lowest = TRUE)
+print(table(interval_counts))

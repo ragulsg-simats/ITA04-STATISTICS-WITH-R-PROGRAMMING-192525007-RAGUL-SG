@@ -1,0 +1,7 @@
+if (!requireNamespace("reshape2", quietly = TRUE)) stop("Install the reshape2 package first with install.packages('reshape2').")
+library(reshape2)
+data(airquality)
+airquality_long <- melt(airquality, id.vars = c("Month", "Day"), measure.vars = c("Ozone", "Solar.R", "Wind", "Temp"), variable.name = "Measure", value.name = "Reading")
+monthly_averages <- dcast(airquality_long, Month ~ Measure, value.var = "Reading", fun.aggregate = function(x) mean(x, na.rm = TRUE))
+print(head(airquality_long))
+print(monthly_averages)
